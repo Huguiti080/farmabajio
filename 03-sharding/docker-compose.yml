@@ -1,0 +1,35 @@
+services:
+  configsvr:
+    image: mongo:8.0
+    container_name: farma-config
+    command: mongod --configsvr --replSet configRS --bind_ip_all --port 27019
+    volumes:
+      - config_data:/data/configdb
+
+  shard1:
+    image: mongo:8.0
+    container_name: farma-shard1
+    command: mongod --shardsvr --replSet shard1RS --bind_ip_all --port 27018
+    volumes:
+      - shard1_data:/data/db
+
+  shard2:
+    image: mongo:8.0
+    container_name: farma-shard2
+    command: mongod --shardsvr --replSet shard2RS --bind_ip_all --port 27018
+    volumes:
+      - shard2_data:/data/db
+
+  mongos:
+    image: mongo:8.0
+    container_name: farma-mongos
+    command: mongos --configdb configRS/configsvr:27019 --bind_ip_all --port 27017
+    depends_on:
+      - configsvr
+      - shard1
+      - shard2
+
+volumes:
+  config_data:
+  shard1_data:
+  shard2_data:

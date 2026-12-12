@@ -1,0 +1,12 @@
+
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: farma-mongodb
+    volumes:
+      - mongo_data:/data/db
+      - ./:/scripts:ro
+    command: ["mongod", "--bind_ip_all"]
+
+volumes:
+  mongo_data:

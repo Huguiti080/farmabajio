@@ -1,0 +1,30 @@
+
+services:
+  mongo1:
+    image: mongo:8.0
+    container_name: farma-rs1
+    hostname: mongo1
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - datos1:/data/db
+
+  mongo2:
+    image: mongo:8.0
+    container_name: farma-rs2
+    hostname: mongo2
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - datos2:/data/db
+
+  mongo3:
+    image: mongo:8.0
+    container_name: farma-rs3
+    hostname: mongo3
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - datos3:/data/db
+
+volumes:
+  datos1:
+  datos2:
+  datos3:
